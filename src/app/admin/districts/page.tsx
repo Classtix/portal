@@ -51,7 +51,7 @@ export default async function AdminDistricts({ searchParams }: { searchParams: {
             </tr>))}</tbody></table></div>
           : <Empty title="No districts match">Choose New district to add one.</Empty>}
       </section>
-      {d && <Detail d={d} avail={avail(d.id)} held={held(d.id)} />}
+      {d && <Detail key={d.id} d={d} avail={avail(d.id)} held={held(d.id)} />}
     </>
   );
 }

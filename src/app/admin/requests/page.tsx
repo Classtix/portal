@@ -79,7 +79,7 @@ export default async function AdminRequests({ searchParams }: { searchParams: { 
         </section>
         <section className="panel" id="detail">
           {searchParams.ok && sel?.id === searchParams.id && <p className="msg-ok" style={{ marginBottom: 14 }}>{searchParams.ok}</p>}
-          {sel ? <Detail back={status} r={sel} e={E.get(sel.event_id) || null} d={D.find((d) => d.id === sel!.district_id) || null} /> : <p className="sub">Choose a request to review it.</p>}
+          {sel ? <Detail key={sel.id} back={status} r={sel} e={E.get(sel.event_id) || null} d={D.find((d) => d.id === sel!.district_id) || null} /> : <p className="sub">Choose a request to review it.</p>}
         </section>
       </div>
     </>
