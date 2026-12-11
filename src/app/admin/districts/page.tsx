@@ -70,11 +70,11 @@ async function Detail({ d, avail, held }: { d: District; avail: number; held: nu
   const R = (reqs || []) as Pick<RequestRow, "status">[];
   const c = (s: string) => R.filter((r) => r.status === s).length;
   return (
-    <div className="grid2">
+    <div className="grid2" key={d.id}>
       <section className="panel">
         <div className="ph"><h2>{d.name}</h2><Pill s={d.status} /></div>
         <p className="sub" style={{ margin: "0 0 14px" }}>{R.length} requests · {c("Pending")} pending · {c("Approved")} approved, not yet sent</p>
-        <ActionForm action={updateDistrict} hidden={{ id: d.id }} submit="Save district" buttonClass="btn sec">
+        <ActionForm key={`edit-${d.id}`} action={updateDistrict} hidden={{ id: d.id }} submit="Save district" buttonClass="btn sec">
           <div className="form">
             <div className="f full"><label htmlFor="dn">Name</label><input id="dn" name="name" type="text" defaultValue={d.name} maxLength={80} /></div>
             <div className="f"><label htmlFor="ds">Students</label><input id="ds" name="students" type="number" min={0} defaultValue={d.students} /></div>

@@ -100,7 +100,7 @@ async function Detail({ r, e, d, back }: { r: RequestRow; e: EventRow | null; d:
   const left = t ? remaining(t) : 0;
   const over = r.status === "Pending" && r.qty > left;
   return (
-    <div className="detail">
+    <div className="detail" key={r.id}>
       <div className="ph"><h2>{r.code}</h2><Pill s={r.status} /></div>
       <dl className="dl">
         <dt>District</dt><dd>{d?.name || "—"}</dd>
@@ -167,7 +167,7 @@ async function Detail({ r, e, d, back }: { r: RequestRow; e: EventRow | null; d:
         <ActionForm action={fulfilRequest} hidden={{ id: r.id, back }} submit={D.length ? "Mark fulfilled and email the district" : "Mark fulfilled"} buttonClass="btn blue" pendingLabel="Saving…" />
         <p className="sub" style={{ margin: "-8px 0 0" }}>{D.length ? "The email tells them their tickets are ready in My Tickets." : "Attach files or a link first if you want them to download from the portal."}</p>
       </>}
-      <ActionForm action={saveInternalNote} hidden={{ id: r.id }} submit="Save note" buttonClass="btn sec sm">
+      <ActionForm key={`note-${r.id}`} action={saveInternalNote} hidden={{ id: r.id }} submit="Save note" buttonClass="btn sec sm">
         <div className="f"><label htmlFor="inote">Internal note <span className="sub">(only ClassTix sees this)</span></label>
           <textarea id="inote" name="note" defaultValue={note?.note || ""} placeholder="Tickets sent via Ticketmaster transfer" /></div>
       </ActionForm>
